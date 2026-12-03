@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "mcwf_patches",
+  "version": "${version}",
+  "name": "MCWF Patches",
+  "description": "Client-side fixes for clashes between other mods in the MCWF pack (TaCZ Refabricated, Voxy, NTM, PlayerAnimationLib). Each fix only applies when the mods it concerns are installed.",
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "mixins": [
+    "mcwf_patches.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.2",
+    "java": ">=25"
+  }
+}

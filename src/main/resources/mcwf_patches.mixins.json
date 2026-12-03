@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "mcwf.patches.mixin",
+  "plugin": "mcwf.patches.mixin.PatchesMixinPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "TaczStencilStateMixin",
+    "TaczNtmHudFovMixin",
+    "PalAdjustmentModifierMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

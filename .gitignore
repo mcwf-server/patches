@@ -1,0 +1,20 @@
+build/
+out/
+bin/
+.gradle/
+run/
+runs/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+.DS_Store
+*.log
+.devenv*
+devenv.local.nix
+.direnv/
+
+# Jars of the mods being patched, for dev runs/gametests only (not redistributable)
+compat-mods/*.jar

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "mcwf-patches-gametest",
+  "version": "1.0.0",
+  "name": "MCWF Patches client gametests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "mcwf.patches.gametest.TaczPatchesGameTest"
+    ]
+  },
+  "depends": {
+    "mcwf_patches": "*",
+    "fabric-api": "*"
+  }
+}

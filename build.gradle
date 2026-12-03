@@ -1,0 +1,58 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.18.4'
+}
+
+group = 'mcwf'
+version = '0.1.0'
+// Jar: mcwf-patches-fabric-26.2-<version>.jar
+base.archivesName = 'mcwf-patches-fabric-26.2'
+
+// Minecraft 26.x is unobfuscated: Loom uses Mojang's names and does not remap (plain implementation + jar).
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+loom {
+    // Client-only code lives in src/client; Loom fails the build if src/main references client classes.
+    splitEnvironmentSourceSets()
+
+    mods {
+        mcwf_patches {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+// Client gametests against the real mods in compat-mods/: ./gradlew runClientGameTest
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "mcwf-patches-gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // The mods being patched, for dev runs and gametests only (never bundled): drop their jars into compat-mods/
+    // (gitignored). Every patch is reflection or @Pseudo, so nothing here is needed to compile.
+    localRuntime fileTree(dir: 'compat-mods', include: '*.jar')
+}
+
+processResources {
+    def version = project.version
+    inputs.property 'version', version
+
+    filesMatching('fabric.mod.json') {
+        expand 'version': version
+    }
+}
